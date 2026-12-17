@@ -11,18 +11,18 @@
     * [ROBOT 1.9.11](https://github.com/ontodev/robot/releases/tag/v1.9.11)
     * [DOSDP 0.20.0](https://github.com/INCATools/dosdp-tools/releases/tag/v0.20.0)
     * [Relation-Graph 2.3.4](https://github.com/INCATools/relation-graph/releases/tag/v2.3.4)
-    * [SSSOM-Java 1.13.1](https://github.com/gouttegd/sssom-java/releases/tag/sssom-java-1.13.1)
+    * [SSSOM-Java 1.13.2](https://github.com/gouttegd/sssom-java/releases/tag/sssom-java-1.13.2)
     * [KGCL-Java 1.0.4](https://github.com/gouttegd/kgcl-java/releases/tag/kgcl-java-1.0.4)
 * Notable updated Python packages:
-    * `curies` 0.15.7
+    * `curies` 0.15.11
     * `fastobo` 0.14.2
     * `kgx` 2.8.0
     * `linkml` 1.12.1
     * `networkx` 3.7
-    * `oaklib` 0.7.4
+    * `oaklib` 0.7.5
     * `pronto` 2.7.4
-    * `py-horned-owl` 2.0.0
-    * `sssom` 0.4.22
+    * `py-horned-owl` 3.0.0
+    * `sssom` 0.4.23
 * New tools
     * [Just](https://just.systems)
 
@@ -189,6 +189,7 @@ If you have custom workflows that require the installation of additional Python 
 ## Other changes
 
 * The `update` operation has been made more robust when imports are automatically managed and the list of import modules and/or components has changed ([#51](https://github.com/INCATools/odkcore/pull/51)).
+* ⚠️ SSSOM mapping sets are now checked for correctness as part of the standard test suite ([#59](https://github.com/INCATools/odkcore/issues/59)).
 * ⚠️ The `public_release: github_curl` and `public_release: github_python` option have been deprecated ([#1296](https://github.com/INCATools/ontology-development-kit/issues/1296)).
     * GitHub-CLI (`gh`) is now always used for pushing releases to GitHub.
     * `public_release: github_curl` and `public_release: github_python` are silently interpreted as `public_release: github`.
