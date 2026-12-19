@@ -14,15 +14,15 @@
     * [SSSOM-Java 1.13.3](https://github.com/gouttegd/sssom-java/releases/tag/sssom-java-1.13.3)
     * [KGCL-Java 1.0.4](https://github.com/gouttegd/kgcl-java/releases/tag/kgcl-java-1.0.4)
 * Notable updated Python packages:
-    * `curies` 0.15.11
+    * `curies` 0.15.7
     * `fastobo` 0.14.2
     * `kgx` 2.8.0
     * `linkml` 1.12.1
     * `networkx` 3.7
-    * `oaklib` 0.7.5
+    * `oaklib` 0.7.4
     * `pronto` 2.7.4
-    * `py-horned-owl` 3.0.0
-    * `sssom` 0.4.23
+    * `py-horned-owl` 2.0.0
+    * `sssom` 0.4.22
 * New tools
     * [Just](https://just.systems)
 
