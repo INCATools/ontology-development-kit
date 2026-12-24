@@ -60,5 +60,8 @@ pyspellchecker
 rdflib
 requests
 seaborn
+# sssom is already brought by ODK-Core, but the pansql extra is needed
+# for `sssom filter`.
+sssom[pansql]
 tabulate
 upsetplot
