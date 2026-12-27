@@ -79,6 +79,7 @@ RUN npm install -g obographviz && \
     chown -R root:root /usr/local/lib/node_modules
 
 # Install Mike Farah's (mf) YQ command-line YAML, JSON and XML processor
+ARG TARGETARCH
 RUN if [ "$TARGETARCH" = "amd64" ]; then \
         wget -nv https://github.com/mikefarah/yq/releases/download/v$YQ_VERSION/yq_linux_amd64 -O /odk/bin/yq-mf && \
         chmod 0755 /odk/bin/yq-mf ; \
