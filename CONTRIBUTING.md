@@ -740,7 +740,6 @@ whenever a new release is in preparation.
 | Soufflé | https://github.com/souffle-lang/souffle/releases | |
 | Fastobo-validator | https://github.com/fastobo/fastobo-validator/releases | |
 | RDFTab | https://github.com/ontodev/rdftab.rs/releases | |
-| Konclude | https://github.com/konclude/Konclude/releases | unlikely to get a new release |
 | OWLTools | https://github.com/owlcollab/owltools/releases | unlikely to get a new release |
 | Jena | https://jena.apache.org/download/ | |
 | Ammonite | https://github.com/lihaoyi/Ammonite/releases | to be removed in ODK 1.7 (replaced by Scala-CLI) |

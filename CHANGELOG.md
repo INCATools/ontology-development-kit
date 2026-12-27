@@ -1,3 +1,11 @@
+# v1.8 (TBD)
+
+## Contents of the ODK Toolbox
+
+### Removals
+* Konclude ([#794](https://github.com/INCATools/ontology-development-kit/issues/794))
+
+
 # v1.7
 
 ## Contents of the ODK Toolbox

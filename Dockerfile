@@ -52,29 +52,6 @@ RUN DEBIAN_FRONTEND="noninteractive" apt-get install -y --no-install-recommends 
 # Copy everything that we have prepared in the builder image.
 COPY --from=obolibrary/odkbuild:latest /staging/full /
 
-# Install Konclude.
-# On x86_64, we get it from a pre-built release from upstream; on arm64,
-# we use a custom pre-built binary to which we just need to add the
-# run-time dependencies (the binary is not statically linked).
-ARG TARGETARCH
-RUN test "x$TARGETARCH" = xamd64 && ( \
-        wget -nv https://github.com/konclude/Konclude/releases/download/v0.7.0-1138/Konclude-v0.7.0-1138-Linux-Docker-Compiled-x64-GCC4.8.4-Static-Qt5.12.10.zip \
-            -O /odk/Konclude.zip && \
-        unzip Konclude.zip && \
-        mv Konclude-v0.7.0-1138-Linux-Docker-Compiled-x64-GCC4.8.4-Static-Qt5.12.10/Binaries/Konclude /odk/bin/Konclude && \
-        rm -rf Konclude-v0.7.0-1138-Linux-Docker-Compiled-x64-GCC4.8.4-Static-Qt5.12.10 && \
-        rm Konclude.zip \
-    ) || ( \
-        DEBIAN_FRONTEND="noninteractive" apt-get install -y --no-install-recommends \
-            libqt5xml5 libqt5network5 libqt5concurrent5 && \
-        wget -nv https://incenp.org/files/softs/konclude/0.7/Konclude-v0.7.0-1138-Linux-arm64-GCC.zip \
-            -O /odk/Konclude.zip && \
-        unzip Konclude.zip && \
-        mv Konclude-v0.7.0-1138-Linux-arm64-GCC/Binaries/Konclude /odk/bin/Konclude && \
-        rm -rf Konclude-v0.7.0-1138-Linux-arm64-GCC && \
-        rm Konclude.zip \
-    )
-
 # Install OWLTOOLS.
 RUN wget -nv https://github.com/owlcollab/owltools/releases/download/$OWLTOOLS_VERSION/owltools \
         -O /odk/tools/owltools.jar && \
@@ -102,6 +79,7 @@ RUN npm install -g obographviz && \
     chown -R root:root /usr/local/lib/node_modules
 
 # Install Mike Farah's (mf) YQ command-line YAML, JSON and XML processor
+ARG TARGETARCH
 RUN if [ "$TARGETARCH" = "amd64" ]; then \
         wget -nv https://github.com/mikefarah/yq/releases/download/v$YQ_VERSION/yq_linux_amd64 -O /odk/bin/yq-mf && \
         chmod 0755 /odk/bin/yq-mf ; \
