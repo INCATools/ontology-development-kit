@@ -36,9 +36,6 @@ fi
 if [ $show_tools_version -eq 1 ]; then
     robot --version
     echo "DOSDP-Tools v$(dosdp-tools --version | sed -ne 's/^.*version: //;s/,.*$//p')"
-    if type -p Konclude > /dev/null ; then
-        echo "Konclude $(Konclude -h | sed -nre 's/^.*Version (.*) - .*$/\1/p')"
-    fi
     if type -p jena.version > /dev/null ; then
         echo "Jena v$(jena.version)"
     fi

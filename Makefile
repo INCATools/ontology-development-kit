@@ -24,7 +24,6 @@ test_odklite_programs:
 	@./tests/test-program.sh ODK odk --help
 
 test_odkfull_programs: test_odklite_programs
-	@./tests/test-program.sh KONCLUDE Konclude -h
 	@./tests/test-program.sh SOUFFLE souffle --version
 	@./tests/test-program.sh JENA jena
 	@./tests/test-program.sh OWLTOOLS owltools --version
