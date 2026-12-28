@@ -33,4 +33,4 @@ RUN curl -L $ROBOT_JAR -o /tools/robot.jar &&\
   
 ENV PATH="/tools/:$PATH"
 RUN echo "Keep me in sync with obolibrary/odkfull!"
-CMD robot -h
+CMD [ "robot", "-h" ]
