@@ -1,6 +1,6 @@
 
 # Building docker image
-VERSION = "v1.9.10"
+VERSION = "v1.9.11"
 IM=obolibrary/robot
 BUILD_DATE=$(shell date -Iseconds)
 
