@@ -19,8 +19,8 @@ build-no-cache:
 
 publish-multiarch:
 	docker buildx build $(CACHE) --platform $(PLATFORMS) -f Dockerfile \
-		--build-arg ODK_VERSION=$(VERSION) \
-		--build-arg BUILD_DATE=$(BUILD_DATE) \
-		--build-arg BUILD_REVISION=$(BUILD_REVISION) \
-		-t obolibrary/odkbuild:latest --push \
-		../..
+	    --build-arg ODK_VERSION=$(VERSION) \
+	    --build-arg BUILD_DATE=$(BUILD_DATE) \
+	    --build-arg BUILD_REVISION=$(BUILD_REVISION) \
+	    -t obolibrary/odkbuild:latest --push \
+	    ../..

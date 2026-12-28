@@ -69,7 +69,7 @@ build: build-odklite
 
 build-odklite: build-builder
 	$(MAKE) -C docker/odklite ARCH=$(ARCH) CACHE=$(CACHE) \
-		IM=$(IMLITE) VERSION=$(VERSION) build
+	    IM=$(IMLITE) VERSION=$(VERSION) build
 
 build-robot:
 	$(MAKE) -C docker/robot ARCH=$(ARCH) CACHE=$(CACHE) build
@@ -86,13 +86,13 @@ build-odklite-dev: build-builder
 
 build-dev: build-odklite-dev
 	docker build $(CACHE) --platform $(ARCH) \
-		--build-arg ODK_VERSION=$(VERSION)-dev \
-		--build-arg ODKLITE_TAG=dev \
-		--build-arg BUILD_DATE=$(BUILD_DATE) \
-		--build-arg BUILD_REVISION=$(BUILD_REVISION) \
-		$(ROBOT_JAR_ARGS) \
-		-t $(IM):dev \
-		.
+	    --build-arg ODK_VERSION=$(VERSION)-dev \
+	    --build-arg ODKLITE_TAG=dev \
+	    --build-arg BUILD_DATE=$(BUILD_DATE) \
+	    --build-arg BUILD_REVISION=$(BUILD_REVISION) \
+	    $(ROBOT_JAR_ARGS) \
+	    -t $(IM):dev \
+	    .
 
 clean:
 	docker kill $(IM) || echo not running
@@ -103,10 +103,10 @@ clean:
 
 test-flavor:
 	@if docker images | grep -q odk$(FLAVOR) ; then \
-		$(MAKE) test_odk$(FLAVOR)_programs ODK_IMAGE=odk$(FLAVOR) ; \
-		$(MAKE) test CMD=./scripts/wrappers/seed-via-docker.sh ODK_IMAGE=odk$(FLAVOR) ; \
+	    $(MAKE) test_odk$(FLAVOR)_programs ODK_IMAGE=odk$(FLAVOR) ; \
+	    $(MAKE) test CMD=./scripts/wrappers/seed-via-docker.sh ODK_IMAGE=odk$(FLAVOR) ; \
 	else \
-		echo "Image obolibrary/odk$(FLAVOR) not locally available" ; \
+	    echo "Image obolibrary/odk$(FLAVOR) not locally available" ; \
 	fi
 
 test-full: build
@@ -136,10 +136,10 @@ publish: build
 
 publish-multiarch:
 	$(MAKE) -C docker/robot CACHE=$(CACHE) PLATFORMS=$(PLATFORMS) \
-		publish-multiarch
+	    publish-multiarch
 	$(MAKE) -C docker/builder VERSION=$(VERSION) \
-		CACHE=$(CACHE) PLATFORMS=$(PLATFORMS) \
-		publish-multiarch
+	    CACHE=$(CACHE) PLATFORMS=$(PLATFORMS) \
+	    publish-multiarch
 	$(MAKE) -C docker/odklite IM=$(IMLITE) VERSION=$(VERSION) \
 	    CACHE=$(CACHE) PLATFORMS=$(PLATFORMS) \
 	    publish-multiarch
@@ -152,19 +152,19 @@ publish-multiarch:
 
 publish-multiarch-dev:
 	$(MAKE) -C docker/builder VERSION=$(VERSION) \
-		CACHE=$(CACHE) PLATFORMS=$(PLATFORMS) \
-		publish-multiarch
+	    CACHE=$(CACHE) PLATFORMS=$(PLATFORMS) \
+	    publish-multiarch
 	$(MAKE) -C docker/odklite IM=$(IMLITE) VERSION=$(VERSION)-dev \
-		CACHE=$(CACHE) PLATFORMS=$(PLATFORMS) \
-		TAGS_OPTION="-t $(IMLITE):dev" \
-		publish-multiarch
+	    CACHE=$(CACHE) PLATFORMS=$(PLATFORMS) \
+	    TAGS_OPTION="-t $(IMLITE):dev" \
+	    publish-multiarch
 	docker buildx build $(CACHE) --push --platform $(PLATFORMS) \
-		--build-arg ODK_VERSION=$(VERSION)-dev \
-		--build-arg ODKLITE_TAG=dev \
-		--build-arg BUILD_DATE=$(BUILD_DATE) \
-		--build-arg BUILD_REVISION=$(BUILD_REVISION) \
-		-t $(IM):dev \
-		.
+	    --build-arg ODK_VERSION=$(VERSION)-dev \
+	    --build-arg ODKLITE_TAG=dev \
+	    --build-arg BUILD_DATE=$(BUILD_DATE) \
+	    --build-arg BUILD_REVISION=$(BUILD_REVISION) \
+	    -t $(IM):dev \
+	    .
 
 # This should use the same base image as the one used to build the ODK itself.
 constraints.txt: python-requirements.txt
