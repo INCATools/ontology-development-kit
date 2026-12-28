@@ -1,6 +1,6 @@
 
 # Building docker image
-VERSION = "v1.9.11"
+VERSION = $(shell sed -n 's/^ENV ROBOT=//p' Dockerfile)
 IM=obolibrary/robot
 BUILD_DATE=$(shell date -Iseconds)
 
