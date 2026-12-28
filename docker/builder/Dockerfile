@@ -6,6 +6,21 @@
 FROM ubuntu:26.04
 WORKDIR /build
 
+# Image metadata
+# The Builder image is not really supposed to be used by anyone outside
+# of ODK developers, but since it is made available on the Docker
+# library as a side-effect of the multi-arch build process, we might as
+# well annotate it properly.
+ARG BUILD_DATE
+LABEL org.opencontainers.image.created="${BUILD_DATE}" \
+      org.opencontainers.image.authors="Damien Goutte-Gattat <dgouttegattat@incenp.org>, Nicolas Matentzoglu <nicolas.matentzoglu@gmail.com>" \
+      org.opencontainers.image.url="http://incatools.github.io/ontology-development-kit/" \
+      org.opencontainers.image.source="https://github.com/INCATools/ontology-development-kit/" \
+      org.opencontainers.image.vendor="OBO Foundry" \
+      org.opencontainers.image.licenses="BSD-3-Clause" \
+      org.opencontainers.image.title="Ontology Development Kit Builder Image" \
+      org.opencontainers.image.description="The Ontology Development Kit Builder image contains the development tools used to build the actual ODK final images (ODK Lite, ODK Full)."
+
 # Software versions
 ENV RDFTAB_VERSION=0.1.1
 ENV SOUFFLE_VERSION=2.5

@@ -56,10 +56,12 @@ ROB=obolibrary/robot
 #ROBOT_JAR="https://github.com/monarch-ebi-dev/odk_utils/raw/master/robot_maven_test.jar"
 ROBOT_JAR_ARGS=#--build-arg ROBOT_JAR=$(ROBOT_JAR)
 TAGS_OPTION=-t $(IM):$(VERSION) -t $(IM):latest
+BUILD_DATE=$(shell date -Iseconds)
 
 build: build-odklite
 	docker build $(CACHE) --platform $(ARCH) \
 	    --build-arg ODK_VERSION=$(VERSION) $(ROBOT_JAR_ARGS) \
+	    --build-arg BUILD_DATE=$(BUILD_DATE) \
 	    $(TAGS_OPTION) \
 	    .
 
@@ -83,6 +85,7 @@ build-dev: build-odklite-dev
 	docker build $(CACHE) --platform $(ARCH) \
 		--build-arg ODK_VERSION=$(VERSION)-dev \
 		--build-arg ODKLITE_TAG=dev \
+		--build-arg BUILD_DATE=$(BUILD_DATE) \
 		$(ROBOT_JAR_ARGS) \
 		-t $(IM):dev \
 		.
@@ -137,6 +140,7 @@ publish-multiarch:
 	    publish-multiarch
 	docker buildx build $(CACHE) --push --platform $(PLATFORMS) \
 	    --build-arg ODK_VERSION=$(VERSION) \
+	    --build-arg BUILD_DATE=$(BUILD_DATE) \
 	    $(TAGS_OPTION) \
 	    .
 
@@ -150,6 +154,7 @@ publish-multiarch-dev:
 	docker buildx build $(CACHE) --push --platform $(PLATFORMS) \
 		--build-arg ODK_VERSION=$(VERSION)-dev \
 		--build-arg ODKLITE_TAG=dev \
+		--build-arg BUILD_DATE=$(BUILD_DATE) \
 		-t $(IM):dev \
 		.
 

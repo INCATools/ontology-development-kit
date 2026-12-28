@@ -2,12 +2,18 @@
 # (built upon the odklite image)
 ARG ODKLITE_TAG=latest
 FROM obolibrary/odklite:${ODKLITE_TAG}
-LABEL maintainer="obo-tools@googlegroups.com"
 
 WORKDIR /odk
 
 ARG ODK_VERSION 0.0.0
 ENV ODK_VERSION=$ODK_VERSION
+
+# Image metadata
+# We inherit most of the metadata from the ODK Lite image.
+ARG BUILD_DATE
+LABEL org.opencontainers.image.created="${BUILD_DATE}" \
+      org.opencontainers.image.title="Ontology Development Kit Full Image" \
+      org.opencontainers.image.description="The Ontology Development Kit Full Image (ODK Lite) provides a complete set of tools for ontology development and maintenance."
 
 # Software versions
 ENV JENA_VERSION=6.2.0

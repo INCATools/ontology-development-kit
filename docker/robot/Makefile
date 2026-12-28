@@ -2,6 +2,7 @@
 # Building docker image
 VERSION = "v1.9.10"
 IM=obolibrary/robot
+BUILD_DATE=$(shell date -Iseconds)
 
 CACHE=
 
@@ -10,6 +11,7 @@ PLATFORMS=linux/amd64,linux/arm64
 
 build:
 	docker build $(CACHE) --platform $(ARCH) \
+	    --build-arg BUILD_DATE=$(BUILD_DATE) \
 	    -t $(IM):$(VERSION) -t $(IM):latest \
 	    .
 
@@ -29,5 +31,6 @@ publish: build
 
 publish-multiarch:
 	docker buildx build $(CACHE) --push --platform $(PLATFORMS) \
+	    --build-arg BUILD_DATE=$(BUILD_DATE) \
 	    -t $(IM):$(VERSION) -t $(IM):latest \
 	    .
