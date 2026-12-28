@@ -73,7 +73,8 @@ build-robot:
 	$(MAKE) -C docker/robot ARCH=$(ARCH) CACHE=$(CACHE) build
 
 build-builder:
-	$(MAKE) -C docker/builder ARCH=$(ARCH) CACHE=$(CACHE) build
+	$(MAKE) -C docker/builder ARCH=$(ARCH) CACHE=$(CACHE) \
+		VERSION=$(VERSION) build
 
 build-no-cache:
 	$(MAKE) build CACHE=--no-cache
@@ -133,7 +134,8 @@ publish: build
 publish-multiarch:
 	$(MAKE) -C docker/robot CACHE=$(CACHE) PLATFORMS=$(PLATFORMS) \
 		publish-multiarch
-	$(MAKE) -C docker/builder CACHE=$(CACHE) PLATFORMS=$(PLATFORMS) \
+	$(MAKE) -C docker/builder VERSION=$(VERSION) \
+		CACHE=$(CACHE) PLATFORMS=$(PLATFORMS) \
 		publish-multiarch
 	$(MAKE) -C docker/odklite IM=$(IMLITE) VERSION=$(VERSION) \
 	    CACHE=$(CACHE) PLATFORMS=$(PLATFORMS) \
@@ -145,7 +147,8 @@ publish-multiarch:
 	    .
 
 publish-multiarch-dev:
-	$(MAKE) -C docker/builder CACHE=$(CACHE) PLATFORMS=$(PLATFORMS) \
+	$(MAKE) -C docker/builder VERSION=$(VERSION) \
+		CACHE=$(CACHE) PLATFORMS=$(PLATFORMS) \
 		publish-multiarch
 	$(MAKE) -C docker/odklite IM=$(IMLITE) VERSION=$(VERSION)-dev \
 		CACHE=$(CACHE) PLATFORMS=$(PLATFORMS) \
