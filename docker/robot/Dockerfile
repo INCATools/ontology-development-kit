@@ -10,7 +10,7 @@ ENV ROBOT_JAR=${ROBOT_JAR}
 ARG BUILD_DATE
 LABEL org.opencontainers.image.created="${BUILD_DATE}" \
       org.opencontainers.image.authors="Damien Goutte-Gattat <dgouttegattat@incenp.org>, Nicolas Matentzoglu <nicolas.matentzoglu@gmail.com>" \
-      org.opencontainers.image.url="http://incatools.github.io/ontology-development-kit/" \
+      org.opencontainers.image.url="https://incatools.github.io/ontology-development-kit/" \
       org.opencontainers.image.source="https://github.com/INCATools/ontology-development-kit/" \
       org.opencontainers.image.version="${ROBOT}" \
       org.opencontainers.image.vendor="OBO Foundry" \

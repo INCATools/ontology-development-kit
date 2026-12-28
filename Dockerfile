@@ -13,7 +13,7 @@ ENV ODK_VERSION=$ODK_VERSION
 ARG BUILD_DATE
 LABEL org.opencontainers.image.created="${BUILD_DATE}" \
       org.opencontainers.image.title="Ontology Development Kit Full Image" \
-      org.opencontainers.image.description="The Ontology Development Kit Full Image (ODK Lite) provides a complete set of tools for ontology development and maintenance."
+      org.opencontainers.image.description="The Ontology Development Kit Full Image (ODK Full) provides a complete set of tools for ontology development and maintenance."
 
 # Software versions
 ENV JENA_VERSION=6.2.0
