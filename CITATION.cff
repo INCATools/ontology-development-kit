@@ -16,7 +16,7 @@ authors:
     affiliation: "German BioImaging e.V."
     email: dgouttegattat@incenp.org
 title: Ontology Development Kit
-version: 1.7
+version: "1.7"
 date-released: 2026-12-24
 doi: 10.5281/zenodo.4662066
 repository-code: https://github.com/INCATools/ontology-development-kit
