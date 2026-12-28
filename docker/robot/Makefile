@@ -3,6 +3,7 @@
 VERSION = $(shell sed -n 's/^ENV ROBOT=//p' Dockerfile)
 IM=obolibrary/robot
 BUILD_DATE=$(shell date -Iseconds)
+BUILD_REVISION=$(shell git rev-parse HEAD)
 
 CACHE=
 
@@ -12,6 +13,7 @@ PLATFORMS=linux/amd64,linux/arm64
 build:
 	docker build $(CACHE) --platform $(ARCH) \
 	    --build-arg BUILD_DATE=$(BUILD_DATE) \
+	    --build-arg BUILD_REVISION=$(BUILD_REVISION) \
 	    -t $(IM):$(VERSION) -t $(IM):latest \
 	    .
 
@@ -32,5 +34,6 @@ publish: build
 publish-multiarch:
 	docker buildx build $(CACHE) --push --platform $(PLATFORMS) \
 	    --build-arg BUILD_DATE=$(BUILD_DATE) \
+	    --build-arg BUILD_REVISION=$(BUILD_REVISION) \
 	    -t $(IM):$(VERSION) -t $(IM):latest \
 	    .

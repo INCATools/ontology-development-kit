@@ -13,7 +13,9 @@ WORKDIR /build
 # well annotate it properly.
 ARG ODK_VERSION
 ARG BUILD_DATE
+ARG BUILD_REVISION
 LABEL org.opencontainers.image.created="${BUILD_DATE}" \
+      org.opencontainers.image.revision="${BUILD_REVISION}" \
       org.opencontainers.image.authors="Damien Goutte-Gattat <dgouttegattat@incenp.org>, Nicolas Matentzoglu <nicolas.matentzoglu@gmail.com>" \
       org.opencontainers.image.url="https://incatools.github.io/ontology-development-kit/" \
       org.opencontainers.image.source="https://github.com/INCATools/ontology-development-kit/" \

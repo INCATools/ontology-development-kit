@@ -57,11 +57,13 @@ ROB=obolibrary/robot
 ROBOT_JAR_ARGS=#--build-arg ROBOT_JAR=$(ROBOT_JAR)
 TAGS_OPTION=-t $(IM):$(VERSION) -t $(IM):latest
 BUILD_DATE=$(shell date -Iseconds)
+BUILD_REVISION=$(shell git rev-parse HEAD)
 
 build: build-odklite
 	docker build $(CACHE) --platform $(ARCH) \
 	    --build-arg ODK_VERSION=$(VERSION) $(ROBOT_JAR_ARGS) \
 	    --build-arg BUILD_DATE=$(BUILD_DATE) \
+	    --build-arg BUILD_REVISION=$(BUILD_REVISION) \
 	    $(TAGS_OPTION) \
 	    .
 
@@ -87,6 +89,7 @@ build-dev: build-odklite-dev
 		--build-arg ODK_VERSION=$(VERSION)-dev \
 		--build-arg ODKLITE_TAG=dev \
 		--build-arg BUILD_DATE=$(BUILD_DATE) \
+		--build-arg BUILD_REVISION=$(BUILD_REVISION) \
 		$(ROBOT_JAR_ARGS) \
 		-t $(IM):dev \
 		.
@@ -143,6 +146,7 @@ publish-multiarch:
 	docker buildx build $(CACHE) --push --platform $(PLATFORMS) \
 	    --build-arg ODK_VERSION=$(VERSION) \
 	    --build-arg BUILD_DATE=$(BUILD_DATE) \
+	    --build-arg BUILD_REVISION=$(BUILD_REVISION) \
 	    $(TAGS_OPTION) \
 	    .
 
@@ -158,6 +162,7 @@ publish-multiarch-dev:
 		--build-arg ODK_VERSION=$(VERSION)-dev \
 		--build-arg ODKLITE_TAG=dev \
 		--build-arg BUILD_DATE=$(BUILD_DATE) \
+		--build-arg BUILD_REVISION=$(BUILD_REVISION) \
 		-t $(IM):dev \
 		.
 
