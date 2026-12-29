@@ -68,21 +68,25 @@ build: build-odklite
 	    .
 
 build-odklite: build-builder
-	$(MAKE) -C docker/odklite ARCH=$(ARCH) CACHE=$(CACHE) \
-	    IM=$(IMLITE) VERSION=$(VERSION) build
+	$(MAKE) -C docker/odklite build
+	    ARCH=$(ARCH) CACHE=$(CACHE) IM=$(IMLITE) \
+	    VERSION=$(VERSION) BUILD_DATE=$(BUILD_DATE)
 
 build-robot:
-	$(MAKE) -C docker/robot ARCH=$(ARCH) CACHE=$(CACHE) build
+	$(MAKE) -C docker/robot build ARCH=$(ARCH) CACHE=$(CACHE)
 
 build-builder:
-	$(MAKE) -C docker/builder ARCH=$(ARCH) CACHE=$(CACHE) \
-		VERSION=$(VERSION) build
+	$(MAKE) -C docker/builder build \
+	    ARCH=$(ARCH) CACHE=$(CACHE) \
+	    VERSION=$(VERSION) BUILD_DATE=$(BUILD_DATE)
 
 build-no-cache:
 	$(MAKE) build CACHE=--no-cache
 
 build-odklite-dev: build-builder
-	$(MAKE) TAGS_OPTION="-t $(IMLITE):dev" VERSION=$(VERSION)-dev build-odklite
+	$(MAKE) build-odklite \
+	    TAGS_OPTION="-t $(IMLITE):dev" \
+	    VERSION=$(VERSION)-dev BUILD_DATE=$(BUILD_DATE)
 
 build-dev: build-odklite-dev
 	docker build $(CACHE) --platform $(ARCH) \
@@ -135,14 +139,14 @@ publish: build
 	$(MAKE) publish-no-build
 
 publish-multiarch:
-	$(MAKE) -C docker/robot CACHE=$(CACHE) PLATFORMS=$(PLATFORMS) \
-	    publish-multiarch
-	$(MAKE) -C docker/builder VERSION=$(VERSION) \
+	$(MAKE) -C docker/robot publish-multiarch \
+	    CACHE=$(CACHE) PLATFORMS=$(PLATFORMS)
+	$(MAKE) -C docker/builder publish-multiarch \
 	    CACHE=$(CACHE) PLATFORMS=$(PLATFORMS) \
-	    publish-multiarch
-	$(MAKE) -C docker/odklite IM=$(IMLITE) VERSION=$(VERSION) \
-	    CACHE=$(CACHE) PLATFORMS=$(PLATFORMS) \
-	    publish-multiarch
+	    VERSION=$(VERSION) BUILD_DATE=$(BUILD_DATE)
+	$(MAKE) -C docker/odklite publish-multiarch \
+	    IM=$(IMLITE) CACHE=$(CACHE) PLATFORMS=$(PLATFORMS) \
+	    VERSION=$(VERSION) BUILD_DATE=$(BUILD_DATE)
 	docker buildx build $(CACHE) --push --platform $(PLATFORMS) \
 	    --build-arg ODK_VERSION=$(VERSION) \
 	    --build-arg BUILD_DATE=$(BUILD_DATE) \
@@ -151,13 +155,13 @@ publish-multiarch:
 	    .
 
 publish-multiarch-dev:
-	$(MAKE) -C docker/builder VERSION=$(VERSION)-dev \
+	$(MAKE) -C docker/builder publish-multiarch \
 	    CACHE=$(CACHE) PLATFORMS=$(PLATFORMS) \
-	    publish-multiarch
-	$(MAKE) -C docker/odklite IM=$(IMLITE) VERSION=$(VERSION)-dev \
-	    CACHE=$(CACHE) PLATFORMS=$(PLATFORMS) \
-	    TAGS_OPTION="-t $(IMLITE):dev" \
-	    publish-multiarch
+	    VERSION=$(VERSION)-dev BUILD_DATE=$(BUILD_DATE)
+	$(MAKE) -C docker/odklite publish-multiarch \
+	    IM=$(IMLITE) CACHE=$(CACHE) PLATFORMS=$(PLATFORMS) \
+	    VERSION=$(VERSION)-dev BUILD_DATE=$(BUILD_DATE) \
+	    TAGS_OPTION="-t $(IMLITE):dev"
 	docker buildx build $(CACHE) --push --platform $(PLATFORMS) \
 	    --build-arg ODK_VERSION=$(VERSION)-dev \
 	    --build-arg ODKLITE_TAG=dev \
