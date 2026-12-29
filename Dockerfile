@@ -8,15 +8,6 @@ WORKDIR /odk
 ARG ODK_VERSION 0.0.0
 ENV ODK_VERSION=$ODK_VERSION
 
-# Image metadata
-# We inherit most of the metadata from the ODK Lite image.
-ARG BUILD_DATE
-ARG BUILD_REVISION
-LABEL org.opencontainers.image.created="${BUILD_DATE}" \
-      org.opencontainers.image.revision="${BUILD_REVISION}" \
-      org.opencontainers.image.title="Ontology Development Kit Full Image" \
-      org.opencontainers.image.description="The Ontology Development Kit Full Image (ODK Full) provides a complete set of tools for ontology development and maintenance."
-
 # Software versions
 ENV JENA_VERSION=6.2.0
 ENV SCALA_CLI_VERSION=1.17.1
@@ -98,3 +89,12 @@ RUN if [ "$TARGETARCH" = "amd64" ]; then \
         echo "Unsupported TARGETARCH: $TARGETARCH" && exit 1 ; \
     fi
 
+
+# Image metadata
+# We inherit most of the metadata from the ODK Lite image.
+ARG BUILD_DATE
+ARG BUILD_REVISION
+LABEL org.opencontainers.image.created="${BUILD_DATE}" \
+      org.opencontainers.image.revision="${BUILD_REVISION}" \
+      org.opencontainers.image.title="Ontology Development Kit Full Image" \
+      org.opencontainers.image.description="The Ontology Development Kit Full Image (ODK Full) provides a complete set of tools for ontology development and maintenance."

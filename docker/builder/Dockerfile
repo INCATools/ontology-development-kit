@@ -6,25 +6,6 @@
 FROM ubuntu:26.04
 WORKDIR /build
 
-# Image metadata
-# The Builder image is not really supposed to be used by anyone outside
-# of ODK developers, but since it is made available on the Docker
-# library as a side-effect of the multi-arch build process, we might as
-# well annotate it properly.
-ARG ODK_VERSION
-ARG BUILD_DATE
-ARG BUILD_REVISION
-LABEL org.opencontainers.image.created="${BUILD_DATE}" \
-      org.opencontainers.image.revision="${BUILD_REVISION}" \
-      org.opencontainers.image.authors="Damien Goutte-Gattat <dgouttegattat@incenp.org>, Nicolas Matentzoglu <nicolas.matentzoglu@gmail.com>" \
-      org.opencontainers.image.url="https://incatools.github.io/ontology-development-kit/" \
-      org.opencontainers.image.source="https://github.com/INCATools/ontology-development-kit/" \
-      org.opencontainers.image.version="${ODK_VERSION}" \
-      org.opencontainers.image.vendor="OBO Foundry" \
-      org.opencontainers.image.licenses="BSD-3-Clause" \
-      org.opencontainers.image.title="Ontology Development Kit Builder Image" \
-      org.opencontainers.image.description="The Ontology Development Kit Builder image contains the development tools used to build the actual ODK final images (ODK Lite, ODK Full)."
-
 # Software versions
 ENV RDFTAB_VERSION=0.1.1
 ENV SOUFFLE_VERSION=2.5
@@ -128,3 +109,22 @@ RUN wget -nv https://github.com/ontodev/rdftab.rs/archive/refs/tags/v$RDFTAB_VER
     install -D -m 755 target/release/rdftab /staging/lite/usr/bin/rdftab && \
     cd /build && \
     rm -rf rdftab.rs-$RDFTAB_VERSION rdftab.tar.gz /root/.cargo
+
+# Image metadata
+# The Builder image is not really supposed to be used by anyone outside
+# of ODK developers, but since it is made available on the Docker
+# library as a side-effect of the multi-arch build process, we might as
+# well annotate it properly.
+ARG ODK_VERSION
+ARG BUILD_DATE
+ARG BUILD_REVISION
+LABEL org.opencontainers.image.created="${BUILD_DATE}" \
+      org.opencontainers.image.revision="${BUILD_REVISION}" \
+      org.opencontainers.image.authors="Damien Goutte-Gattat <dgouttegattat@incenp.org>, Nicolas Matentzoglu <nicolas.matentzoglu@gmail.com>" \
+      org.opencontainers.image.url="https://incatools.github.io/ontology-development-kit/" \
+      org.opencontainers.image.source="https://github.com/INCATools/ontology-development-kit/" \
+      org.opencontainers.image.version="${ODK_VERSION}" \
+      org.opencontainers.image.vendor="OBO Foundry" \
+      org.opencontainers.image.licenses="BSD-3-Clause" \
+      org.opencontainers.image.title="Ontology Development Kit Builder Image" \
+      org.opencontainers.image.description="The Ontology Development Kit Builder image contains the development tools used to build the actual ODK final images (ODK Lite, ODK Full)."

@@ -20,20 +20,6 @@ ENV ODK_VERSION=$ODK_VERSION
 ARG ROBOT_JAR=https://github.com/ontodev/robot/releases/download/v$ROBOT_VERSION/robot.jar
 ENV ROBOT_JAR=$ROBOT_JAR
 
-# Image metadata
-ARG BUILD_DATE
-ARG BUILD_REVISION
-LABEL org.opencontainers.image.created="${BUILD_DATE}" \
-      org.opencontainers.image.revision="${BUILD_REVISION}" \
-      org.opencontainers.image.authors="Damien Goutte-Gattat <dgouttegattat@incenp.org>, Nicolas Matentzoglu <nicolas.matentzoglu@gmail.com>" \
-      org.opencontainers.image.url="https://incatools.github.io/ontology-development-kit/" \
-      org.opencontainers.image.source="https://github.com/INCATools/ontology-development-kit/" \
-      org.opencontainers.image.version="${ODK_VERSION}" \
-      org.opencontainers.image.vendor="OBO Foundry" \
-      org.opencontainers.image.licenses="BSD-3-Clause" \
-      org.opencontainers.image.title="Ontology Development Kit Lite Image" \
-      org.opencontainers.image.description="The Ontology Development Kit Lite Image (ODK Lite) provides a minimal set of tools for ontology development and maintenance."
-
 # Install base tools from Ubuntu.
 RUN apt-get update && \
     DEBIAN_FRONTEND="noninteractive" apt-get install -y --no-install-recommends \
@@ -165,3 +151,17 @@ ENV ODK_RESOURCES_DIR=/odk/resources
 
 # Run the ODK-Core by default
 CMD [ "odk" ]
+
+# Image metadata
+ARG BUILD_DATE
+ARG BUILD_REVISION
+LABEL org.opencontainers.image.created="${BUILD_DATE}" \
+      org.opencontainers.image.revision="${BUILD_REVISION}" \
+      org.opencontainers.image.authors="Damien Goutte-Gattat <dgouttegattat@incenp.org>, Nicolas Matentzoglu <nicolas.matentzoglu@gmail.com>" \
+      org.opencontainers.image.url="https://incatools.github.io/ontology-development-kit/" \
+      org.opencontainers.image.source="https://github.com/INCATools/ontology-development-kit/" \
+      org.opencontainers.image.version="${ODK_VERSION}" \
+      org.opencontainers.image.vendor="OBO Foundry" \
+      org.opencontainers.image.licenses="BSD-3-Clause" \
+      org.opencontainers.image.title="Ontology Development Kit Lite Image" \
+      org.opencontainers.image.description="The Ontology Development Kit Lite Image (ODK Lite) provides a minimal set of tools for ontology development and maintenance."
