@@ -151,7 +151,7 @@ publish-multiarch:
 	    .
 
 publish-multiarch-dev:
-	$(MAKE) -C docker/builder VERSION=$(VERSION) \
+	$(MAKE) -C docker/builder VERSION=$(VERSION)-dev \
 	    CACHE=$(CACHE) PLATFORMS=$(PLATFORMS) \
 	    publish-multiarch
 	$(MAKE) -C docker/odklite IM=$(IMLITE) VERSION=$(VERSION)-dev \
