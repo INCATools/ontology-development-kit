@@ -68,7 +68,7 @@ build: build-odklite
 	    .
 
 build-odklite: build-builder
-	$(MAKE) -C docker/odklite build
+	$(MAKE) -C docker/odklite build \
 	    ARCH=$(ARCH) CACHE=$(CACHE) IM=$(IMLITE) \
 	    VERSION=$(VERSION) BUILD_DATE=$(BUILD_DATE)
 
