@@ -2,7 +2,6 @@
 # (built upon the odklite image)
 ARG ODKLITE_TAG=latest
 FROM obolibrary/odklite:${ODKLITE_TAG}
-LABEL maintainer="obo-tools@googlegroups.com"
 
 WORKDIR /odk
 
@@ -90,3 +89,12 @@ RUN if [ "$TARGETARCH" = "amd64" ]; then \
         echo "Unsupported TARGETARCH: $TARGETARCH" && exit 1 ; \
     fi
 
+
+# Image metadata
+# We inherit most of the metadata from the ODK Lite image.
+ARG BUILD_DATE
+ARG BUILD_REVISION
+LABEL org.opencontainers.image.created="${BUILD_DATE}" \
+      org.opencontainers.image.revision="${BUILD_REVISION}" \
+      org.opencontainers.image.title="Ontology Development Kit Full Image" \
+      org.opencontainers.image.description="The Ontology Development Kit Full Image (ODK Full) provides a complete set of tools for ontology development and maintenance."

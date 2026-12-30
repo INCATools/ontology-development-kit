@@ -56,36 +56,47 @@ ROB=obolibrary/robot
 #ROBOT_JAR="https://github.com/monarch-ebi-dev/odk_utils/raw/master/robot_maven_test.jar"
 ROBOT_JAR_ARGS=#--build-arg ROBOT_JAR=$(ROBOT_JAR)
 TAGS_OPTION=-t $(IM):$(VERSION) -t $(IM):latest
+BUILD_DATE=$(shell date -Iseconds)
+BUILD_REVISION=$(shell git rev-parse HEAD)
 
 build: build-odklite
 	docker build $(CACHE) --platform $(ARCH) \
 	    --build-arg ODK_VERSION=$(VERSION) $(ROBOT_JAR_ARGS) \
+	    --build-arg BUILD_DATE=$(BUILD_DATE) \
+	    --build-arg BUILD_REVISION=$(BUILD_REVISION) \
 	    $(TAGS_OPTION) \
 	    .
 
 build-odklite: build-builder
-	$(MAKE) -C docker/odklite ARCH=$(ARCH) CACHE=$(CACHE) \
-		IM=$(IMLITE) VERSION=$(VERSION) build
+	$(MAKE) -C docker/odklite build \
+	    ARCH=$(ARCH) CACHE=$(CACHE) IM=$(IMLITE) \
+	    VERSION=$(VERSION) BUILD_DATE=$(BUILD_DATE)
 
 build-robot:
-	$(MAKE) -C docker/robot ARCH=$(ARCH) CACHE=$(CACHE) build
+	$(MAKE) -C docker/robot build ARCH=$(ARCH) CACHE=$(CACHE)
 
 build-builder:
-	$(MAKE) -C docker/builder ARCH=$(ARCH) CACHE=$(CACHE) build
+	$(MAKE) -C docker/builder build \
+	    ARCH=$(ARCH) CACHE=$(CACHE) \
+	    VERSION=$(VERSION) BUILD_DATE=$(BUILD_DATE)
 
 build-no-cache:
 	$(MAKE) build CACHE=--no-cache
 
 build-odklite-dev: build-builder
-	$(MAKE) TAGS_OPTION="-t $(IMLITE):dev" VERSION=$(VERSION)-dev build-odklite
+	$(MAKE) build-odklite \
+	    TAGS_OPTION="-t $(IMLITE):dev" \
+	    VERSION=$(VERSION)-dev BUILD_DATE=$(BUILD_DATE)
 
 build-dev: build-odklite-dev
 	docker build $(CACHE) --platform $(ARCH) \
-		--build-arg ODK_VERSION=$(VERSION)-dev \
-		--build-arg ODKLITE_TAG=dev \
-		$(ROBOT_JAR_ARGS) \
-		-t $(IM):dev \
-		.
+	    --build-arg ODK_VERSION=$(VERSION)-dev \
+	    --build-arg ODKLITE_TAG=dev \
+	    --build-arg BUILD_DATE=$(BUILD_DATE) \
+	    --build-arg BUILD_REVISION=$(BUILD_REVISION) \
+	    $(ROBOT_JAR_ARGS) \
+	    -t $(IM):dev \
+	    .
 
 clean:
 	docker kill $(IM) || echo not running
@@ -96,10 +107,10 @@ clean:
 
 test-flavor:
 	@if docker images | grep -q odk$(FLAVOR) ; then \
-		$(MAKE) test_odk$(FLAVOR)_programs ODK_IMAGE=odk$(FLAVOR) ; \
-		$(MAKE) test CMD=./scripts/wrappers/seed-via-docker.sh ODK_IMAGE=odk$(FLAVOR) ; \
+	    $(MAKE) test_odk$(FLAVOR)_programs ODK_IMAGE=odk$(FLAVOR) ; \
+	    $(MAKE) test CMD=./scripts/wrappers/seed-via-docker.sh ODK_IMAGE=odk$(FLAVOR) ; \
 	else \
-		echo "Image obolibrary/odk$(FLAVOR) not locally available" ; \
+	    echo "Image obolibrary/odk$(FLAVOR) not locally available" ; \
 	fi
 
 test-full: build
@@ -128,30 +139,36 @@ publish: build
 	$(MAKE) publish-no-build
 
 publish-multiarch:
-	$(MAKE) -C docker/robot CACHE=$(CACHE) PLATFORMS=$(PLATFORMS) \
-		publish-multiarch
-	$(MAKE) -C docker/builder CACHE=$(CACHE) PLATFORMS=$(PLATFORMS) \
-		publish-multiarch
-	$(MAKE) -C docker/odklite IM=$(IMLITE) VERSION=$(VERSION) \
+	$(MAKE) -C docker/robot publish-multiarch \
+	    CACHE=$(CACHE) PLATFORMS=$(PLATFORMS)
+	$(MAKE) -C docker/builder publish-multiarch \
 	    CACHE=$(CACHE) PLATFORMS=$(PLATFORMS) \
-	    publish-multiarch
+	    VERSION=$(VERSION) BUILD_DATE=$(BUILD_DATE)
+	$(MAKE) -C docker/odklite publish-multiarch \
+	    IM=$(IMLITE) CACHE=$(CACHE) PLATFORMS=$(PLATFORMS) \
+	    VERSION=$(VERSION) BUILD_DATE=$(BUILD_DATE)
 	docker buildx build $(CACHE) --push --platform $(PLATFORMS) \
 	    --build-arg ODK_VERSION=$(VERSION) \
+	    --build-arg BUILD_DATE=$(BUILD_DATE) \
+	    --build-arg BUILD_REVISION=$(BUILD_REVISION) \
 	    $(TAGS_OPTION) \
 	    .
 
 publish-multiarch-dev:
-	$(MAKE) -C docker/builder CACHE=$(CACHE) PLATFORMS=$(PLATFORMS) \
-		publish-multiarch
-	$(MAKE) -C docker/odklite IM=$(IMLITE) VERSION=$(VERSION)-dev \
-		CACHE=$(CACHE) PLATFORMS=$(PLATFORMS) \
-		TAGS_OPTION="-t $(IMLITE):dev" \
-		publish-multiarch
+	$(MAKE) -C docker/builder publish-multiarch \
+	    CACHE=$(CACHE) PLATFORMS=$(PLATFORMS) \
+	    VERSION=$(VERSION)-dev BUILD_DATE=$(BUILD_DATE)
+	$(MAKE) -C docker/odklite publish-multiarch \
+	    IM=$(IMLITE) CACHE=$(CACHE) PLATFORMS=$(PLATFORMS) \
+	    VERSION=$(VERSION)-dev BUILD_DATE=$(BUILD_DATE) \
+	    TAGS_OPTION="-t $(IMLITE):dev"
 	docker buildx build $(CACHE) --push --platform $(PLATFORMS) \
-		--build-arg ODK_VERSION=$(VERSION)-dev \
-		--build-arg ODKLITE_TAG=dev \
-		-t $(IM):dev \
-		.
+	    --build-arg ODK_VERSION=$(VERSION)-dev \
+	    --build-arg ODKLITE_TAG=dev \
+	    --build-arg BUILD_DATE=$(BUILD_DATE) \
+	    --build-arg BUILD_REVISION=$(BUILD_REVISION) \
+	    -t $(IM):dev \
+	    .
 
 # This should use the same base image as the one used to build the ODK itself.
 constraints.txt: python-requirements.txt

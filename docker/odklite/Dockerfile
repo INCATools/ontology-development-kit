@@ -1,5 +1,4 @@
 FROM ubuntu:26.04
-LABEL maintainer="obo-tools@googlegroups.com"
 
 ENV ROBOT_VERSION=1.9.11
 ENV DOSDP_VERSION=0.20.0
@@ -151,4 +150,18 @@ COPY --chmod=755 scripts/compat-context2csv.sh /odk/bin/context2csv
 ENV ODK_RESOURCES_DIR=/odk/resources
 
 # Run the ODK-Core by default
-CMD odk
+CMD [ "odk" ]
+
+# Image metadata
+ARG BUILD_DATE
+ARG BUILD_REVISION
+LABEL org.opencontainers.image.created="${BUILD_DATE}" \
+      org.opencontainers.image.revision="${BUILD_REVISION}" \
+      org.opencontainers.image.authors="Damien Goutte-Gattat <dgouttegattat@incenp.org>, Nicolas Matentzoglu <nicolas.matentzoglu@gmail.com>" \
+      org.opencontainers.image.url="https://incatools.github.io/ontology-development-kit/" \
+      org.opencontainers.image.source="https://github.com/INCATools/ontology-development-kit/" \
+      org.opencontainers.image.version="${ODK_VERSION}" \
+      org.opencontainers.image.vendor="OBO Foundry" \
+      org.opencontainers.image.licenses="BSD-3-Clause" \
+      org.opencontainers.image.title="Ontology Development Kit Lite Image" \
+      org.opencontainers.image.description="The Ontology Development Kit Lite Image (ODK Lite) provides a minimal set of tools for ontology development and maintenance."

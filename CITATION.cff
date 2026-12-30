@@ -13,10 +13,11 @@ authors:
   - family-names: "Goutte-Gattat"
     given-names: Damien
     orcid: https://orcid.org/0000-0002-6095-8718
-    affiliation: "FlyBase"
+    affiliation: "German BioImaging e.V."
+    email: dgouttegattat@incenp.org
 title: Ontology Development Kit
-version: 1.2.31
-date-released: 2022-06-21
+version: "1.7"
+date-released: 2026-12-24
 doi: 10.5281/zenodo.4662066
 repository-code: https://github.com/INCATools/ontology-development-kit
 url: https://hub.docker.com/r/obolibrary/odkfull
